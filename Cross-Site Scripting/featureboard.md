@@ -46,8 +46,6 @@ This confirms script execution in the administrator's browser context. Successfu
 
 <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/b2e72537-2af2-494e-b3f1-634955312cdd" />
 
-<img width="1919" height="975" alt="image" src="https://github.com/user-attachments/assets/3f2448ea-8abc-477a-b452-e00bc4054994" />
-
 ## Impact
 An attacker could submit a crafted feature request containing JavaScript that executes when an administrator reviews the submitted content.
 
