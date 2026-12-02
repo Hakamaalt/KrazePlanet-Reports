@@ -7,13 +7,16 @@ Negative Quantity Manipulation Allows Reduction of Checkout Total
 The cart update functionality accepts negative product quantities without proper validation. By changing the `quantity` parameter to `-2`, an attacker can generate a negative subtotal and reduce the final checkout amount.
 
 ## Steps to Reproduce
-1. Log in and add products to the cart.
-2. Intercept the `/cart/update` request using Burp Suite.
-3. Change `quantity=1` to `quantity=-2`.
-4. Forward the modified request and observe the negative subtotal.
-5. Complete checkout and verify the reduced order total.
+1. Visit https://controlzone.pwnedbox.site/ and log in.
+2. Add products to the shopping cart.
+3. Intercept the `/cart/update` request using Burp Suite.
+4. Change `quantity=1` to `quantity=-2` and forward the request.
+5. Observe the negative subtotal and reduced cart total.
+6. Complete checkout and verify the order total.
 
 ## POC (Proof of Concept)
+
+**Lab Address:** https://controlzone.pwnedbox.site/
 
 **HTTP Method:** POST
 
@@ -46,9 +49,9 @@ _csrf=feeb7962296af59ff5ee096d0906fef9&product_id=2&quantity=-2
 <img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/33e03f31-fd80-415a-a05a-64b95fea0a25" />
 
 ## Impact
-- Manipulation of cart totals through negative quantities.
-- Potential financial loss due to incorrect order calculations.
-- Products may be purchased at an artificially reduced total.
+- Cart totals can be manipulated using negative quantities.
+- Incorrect order calculations may cause financial losses.
+- Products may be purchased at artificially reduced totals.
 
 ## Remediation
 1. Reject zero and negative quantities through server-side validation.
